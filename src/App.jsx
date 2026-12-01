@@ -67,9 +67,9 @@ footer { text-align: center; padding: 48px 0; }
 
 .modal-backdrop { position: fixed; inset: 0; background: rgba(31, 33, 80, 0.6); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 100; }
 
-.modal { background: #fff; border-radius: 16px; width: 100%; max-width: 900px; height: 90vh; display: flex; flex-direction: column; overflow: hidden; }
+.modal { background: #fff; border-radius: 16px; width: 100%; max-width: 900px; max-height: 100%; display: flex; flex-direction: column; overflow: hidden; }
 
-.modal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; border-bottom: 1px solid #e5e5ef; }
+.modal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; border-bottom: 1px solid #e5e5ef; flex-shrink: 0; }
 
 .modal-head h3 { font-size: 20px; }
 
@@ -79,10 +79,19 @@ footer { text-align: center; padding: 48px 0; }
 
 .modal-close { font: inherit; font-size: 28px; line-height: 1; background: none; border: none; color: #1f2150; cursor: pointer; }
 
-.modal iframe { flex: 1; width: 100%; border: 0; }
+.modal-body { flex: 1; overflow-y: auto; background: #f1f1f6; padding: 16px; -webkit-overflow-scrolling: touch; }
+
+.modal-body img { display: block; width: 100%; height: auto; margin: 0 auto; background: #fff; box-shadow: 0 2px 12px rgba(31, 33, 80, 0.15); }
 
 @media (max-width: 700px) {
   .hero, .two { flex-direction: column; }
+  .brand { gap: 10px; }
+  .resume-btn { font-size: 13px; padding: 5px 12px; }
+  .modal-backdrop { padding: 0; }
+  .modal { border-radius: 0; height: 100%; max-width: none; }
+  .modal-head { padding: 10px 14px; }
+  .modal-actions { gap: 12px; font-size: 14px; }
+  .modal-body { padding: 8px; }
 }
 `;
 
@@ -94,7 +103,7 @@ const projects = [
   },
   {
     title: "Wellness Website Wireframes",
-    text: "Low-fidelity wireframes for a mental wellness website where HCDC students can track their mood, find inspiration, and access support.",
+    text: "Low-fidelity wireframes for a mental wellness website featuring mood tracking, inspirational content, and access to support resources.",
     images: [low1, low2, low3],
   },
   {
@@ -110,6 +119,7 @@ const projects = [
 ];
 
 const resumeUrl = `${import.meta.env.BASE_URL}Jhea-Abrahan-Resume.pdf`;
+const resumePages = [`${import.meta.env.BASE_URL}resume-page-1.png`];
 
 export default function App() {
   const [showResume, setShowResume] = useState(false);
@@ -147,10 +157,10 @@ export default function App() {
 
         <header className="hero">
           <div>
-            <h1>Aspiring UI/UX designer</h1>
+            <h1>UI/UX Designer</h1>
             <p>
-              I’m an IT student exploring Figma, learning UI/UX principles, and turning ideas into
-              creative digital experiences.
+              I design clean, user-friendly websites and mobile app interfaces using Figma, turning ideas
+              into intuitive digital experiences.
             </p>
             <a href="#projects">See projects</a>
           </div>
@@ -160,14 +170,14 @@ export default function App() {
         <section id="about">
           <h2>About me</h2>
           <p>
-            Hi, I’m Jhea, an aspiring UI/UX designer and IT student based in Davao City. I started
-            with Figma and Canva, and I’m now practicing wireframing and prototyping so I can turn
-            rough ideas into clear, user-friendly screens.
+            Hi, I’m Jhea, a UI/UX designer based in Davao City, Philippines. I work with Figma and
+            Canva to create website and mobile app designs, with a focus on wireframing, clear
+            layouts, and user-friendly screens.
           </p>
         </section>
 
         <section id="skills">
-          <h2>Skills and learning</h2>
+          <h2>Skills</h2>
           <div className="two">
             <div>
               <h3>Design tools</h3>
@@ -177,7 +187,7 @@ export default function App() {
               </ul>
             </div>
             <div>
-              <h3>Currently learning</h3>
+              <h3>Design focus</h3>
               <ul>
                 <li>UI/UX design principles</li>
                 <li>User interface layout and design</li>
@@ -224,7 +234,11 @@ export default function App() {
                 </button>
               </div>
             </div>
-            <iframe src={resumeUrl} title="Resume preview" />
+            <div className="modal-body">
+              {resumePages.map((src, i) => (
+                <img key={src} src={src} alt={`Resume page ${i + 1}`} />
+              ))}
+            </div>
           </div>
         </div>
       )}
