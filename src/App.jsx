@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import profileImage from "./assets/profile.jpg";
 import ecommerce1 from "./assets/ecommerce1.png";
 import ecommerce2 from "./assets/ecommerce2.png";
@@ -58,6 +59,28 @@ li { margin-left: 20px; }
 
 footer { text-align: center; padding: 48px 0; }
 
+.brand { display: flex; align-items: center; gap: 14px; }
+
+.resume-btn { font: inherit; font-size: 14px; font-weight: 500; color: #fff; background: #1f2150; border: 2px solid #1f2150; padding: 6px 16px; border-radius: 999px; cursor: pointer; transition: background .15s, color .15s; }
+
+.resume-btn:hover { background: #fff; color: #1f2150; }
+
+.modal-backdrop { position: fixed; inset: 0; background: rgba(31, 33, 80, 0.6); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 100; }
+
+.modal { background: #fff; border-radius: 16px; width: 100%; max-width: 900px; height: 90vh; display: flex; flex-direction: column; overflow: hidden; }
+
+.modal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; border-bottom: 1px solid #e5e5ef; }
+
+.modal-head h3 { font-size: 20px; }
+
+.modal-actions { display: flex; align-items: center; gap: 16px; font-size: 15px; font-weight: 500; }
+
+.modal-actions a { text-decoration: underline; }
+
+.modal-close { font: inherit; font-size: 28px; line-height: 1; background: none; border: none; color: #1f2150; cursor: pointer; }
+
+.modal iframe { flex: 1; width: 100%; border: 0; }
+
 @media (max-width: 700px) {
   .hero, .two { flex-direction: column; }
 }
@@ -86,14 +109,34 @@ const projects = [
   },
 ];
 
+const resumeUrl = `${import.meta.env.BASE_URL}Jhea-Abrahan-Resume.pdf`;
+
 export default function App() {
+  const [showResume, setShowResume] = useState(false);
+
+  useEffect(() => {
+    if (!showResume) return;
+    const onKey = (e) => e.key === "Escape" && setShowResume(false);
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [showResume]);
+
   return (
     <>
       <style>{styles}</style>
 
       <div className="wrap">
         <nav>
-          <strong>Jhea</strong>
+          <div className="brand">
+            <strong>Jhea</strong>
+            <button className="resume-btn" onClick={() => setShowResume(true)}>
+              Resume
+            </button>
+          </div>
           <div>
             <a href="#about">About</a>
             <a href="#skills">Skills</a>
@@ -167,6 +210,24 @@ export default function App() {
           <p>© 2026 Jhea A. Abrahan</p>
         </footer>
       </div>
+
+      {showResume && (
+        <div className="modal-backdrop" onClick={() => setShowResume(false)}>
+          <div className="modal" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-head">
+              <h3>Resume</h3>
+              <div className="modal-actions">
+                <a href={resumeUrl} target="_blank" rel="noreferrer">Open</a>
+                <a href={resumeUrl} download>Download</a>
+                <button className="modal-close" onClick={() => setShowResume(false)} aria-label="Close">
+                  ×
+                </button>
+              </div>
+            </div>
+            <iframe src={resumeUrl} title="Resume preview" />
+          </div>
+        </div>
+      )}
     </>
   );
 }
