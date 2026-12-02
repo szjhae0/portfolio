@@ -33,9 +33,38 @@ nav div { display: flex; gap: 24px; }
 
 .hero h1 { font-size: 56px; line-height: 1.1; }
 
-.hero p { margin: 16px 0 24px; }
+.hero p { margin: 12px 0 0; }
 
-.hero img { width: 280px; border-radius: 24px; }
+.hero img { display: block; width: 280px; max-width: 100%; border-radius: 18px; }
+
+.eyebrow { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #4f46e5; margin-bottom: 14px; }
+
+.eyebrow::before { content: ""; width: 28px; height: 2px; background: #4f46e5; border-radius: 2px; }
+
+.grad { background: linear-gradient(90deg, #3b3fd8, #7c3aed); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+
+.hero-lines { margin-top: 20px; max-width: 520px; }
+
+.btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+
+.btn { display: inline-block; font-size: 16px; font-weight: 500; padding: 11px 26px; border-radius: 999px; border: 2px solid #3b3fd8; transition: transform .15s, background .15s, color .15s; }
+
+.btn:hover { transform: translateY(-2px); }
+
+.btn-primary { background: #3b3fd8; color: #fff; box-shadow: 0 6px 16px rgba(59, 63, 216, 0.3); }
+
+.btn-ghost { background: #fff; color: #3b3fd8; }
+
+.btn-ghost:hover { background: #eef0ff; }
+
+.photo-frame { flex-shrink: 0; padding: 10px; background: rgba(255, 255, 255, 0.7); border: 2px solid #c9cbf0; border-radius: 28px; box-shadow: 0 12px 32px rgba(59, 63, 216, 0.18); }
+
+.card { background: #fff; border: 2px solid #d9dbf5; border-radius: 20px; padding: 28px 32px; box-shadow: 0 8px 24px rgba(31, 33, 80, 0.08); }
+
+.card p + p { margin-top: 12px; }
+
+.two > div { background: #fff; border: 2px solid #d9dbf5; border-radius: 20px; padding: 24px 28px; box-shadow: 0 8px 24px rgba(31, 33, 80, 0.08); }
+
 
 section { padding: 48px 0; }
 
@@ -47,19 +76,43 @@ h2 { font-size: 36px; margin-bottom: 24px; }
 
 li { margin-left: 20px; }
 
-.project { margin-bottom: 40px; }
-
-.images { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 12px; }
-
-.images img { height: 260px; width: auto; max-width: 100%; border-radius: 12px; }
-
-footer { text-align: center; padding: 48px 0; }
-
 .brand { display: flex; align-items: center; gap: 14px; }
 
 .resume-btn { font: inherit; font-size: 14px; font-weight: 500; color: #fff; background: #1f2150; border: 2px solid #1f2150; padding: 6px 16px; border-radius: 999px; cursor: pointer; transition: background .15s, color .15s; }
 
 .resume-btn:hover { background: #fff; color: #1f2150; }
+
+#contact { text-align: center; padding: 48px 0; }
+
+.center-title { text-align: center; margin-bottom: 40px; }
+
+.center-title::after { content: ""; display: block; width: 44px; height: 3px; margin: 12px auto 0; background: #1f2150; border-radius: 2px; }
+
+.projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px 28px; }
+
+.folder { position: relative; display: block; width: 100%; text-align: left; font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+
+.folder-card, .folder-cover, .folder-info { display: block; }
+
+.folder-tab { position: absolute; top: -14px; left: 18px; width: 90px; height: 18px; background: #c9cbe8; border-radius: 10px 10px 0 0; }
+
+.folder-card { position: relative; background: #fff; border: 1px solid #d9dae8; border-radius: 16px; overflow: hidden; box-shadow: 6px 6px 0 -1px #eceaf8, 12px 12px 0 -2px #e0e1f3; transition: transform .15s, box-shadow .15s; }
+
+.folder:hover .folder-card, .folder:focus-visible .folder-card { transform: translateY(-4px); }
+
+.folder-cover { position: relative; height: 220px; overflow: hidden; background: #f1f1f6; }
+
+.folder-cover img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+
+.folder-badge { position: absolute; top: 12px; right: 12px; background: #1f2150; color: #fff; font-size: 13px; font-weight: 500; padding: 4px 12px; border-radius: 999px; white-space: nowrap; }
+
+.folder-info { padding: 16px 20px 20px; }
+
+.folder-info h3 { font-size: 22px; margin-bottom: 6px; }
+
+.folder-info p { font-size: 15px; line-height: 1.5; }
+
+.folder-open { display: inline-block; color: #1f2150; margin-top: 10px; font-size: 14px; font-weight: 500; text-decoration: underline; }
 
 .modal-backdrop { position: fixed; inset: 0; background: rgba(31, 33, 80, 0.6); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 100; }
 
@@ -77,10 +130,22 @@ footer { text-align: center; padding: 48px 0; }
 
 .modal-body { flex: 1; overflow-y: auto; background: #f1f1f6; padding: 16px; -webkit-overflow-scrolling: touch; }
 
+.modal-desc { font-size: 15px; margin-bottom: 14px; }
+
+.modal-body img + img { margin-top: 14px; }
+
 .modal-body img { display: block; width: 100%; height: auto; margin: 0 auto; background: #fff; box-shadow: 0 2px 12px rgba(31, 33, 80, 0.15); }
 
 @media (max-width: 700px) {
   .hero, .two { flex-direction: column; }
+  .hero { padding: 40px 0; gap: 32px; }
+  .hero h1 { font-size: 42px; }
+  .photo-frame { align-self: center; }
+  .card { padding: 22px 20px; }
+  .projects-grid { grid-template-columns: 1fr; gap: 36px; }
+  .folder-cover { height: 200px; }
+  nav { flex-direction: column; align-items: flex-start; gap: 10px; }
+  nav div { gap: 18px; flex-wrap: wrap; }
   .brand { gap: 10px; }
   .resume-btn { font-size: 13px; padding: 5px 12px; }
   .modal-backdrop { padding: 0; }
@@ -89,4 +154,4 @@ footer { text-align: center; padding: 48px 0; }
   .modal-actions { gap: 12px; font-size: 14px; }
   .modal-body { padding: 8px; }
 }
-`,ne=[{title:`Food Delivery Website`,text:`A web interface for a food delivery platform inspired by foodpanda, with cuisine browsing, restaurant results, and a sort-by filter panel.`,images:[f,p,m]},{title:`Wellness Website Wireframes`,text:`Low-fidelity wireframes for a mental wellness website featuring mood tracking, inspirational content, and access to support resources.`,images:[h,g,_]},{title:`PawHaven Pet Shop`,text:`A landing page and services page design for a pet shop, covering food, toys, grooming, pet care, and health check-ups.`,images:[v,y]},{title:`SecureLife Insurance App`,text:`A mobile app design for an insurance company, with life, health, car, and house coverage, quick actions, and a premium calculator.`,images:[b]}],S=`/portfolio/Jhea-Abrahan-Resume.pdf`,re=[`/portfolio/resume-page-1.png`];function C(){let[e,t]=(0,l.useState)(!1);return(0,l.useEffect)(()=>{if(!e)return;let n=e=>e.key===`Escape`&&t(!1);return document.addEventListener(`keydown`,n),document.body.style.overflow=`hidden`,()=>{document.removeEventListener(`keydown`,n),document.body.style.overflow=``}},[e]),(0,x.jsxs)(x.Fragment,{children:[(0,x.jsx)(`style`,{children:te}),(0,x.jsxs)(`div`,{className:`wrap`,children:[(0,x.jsxs)(`nav`,{children:[(0,x.jsxs)(`div`,{className:`brand`,children:[(0,x.jsx)(`strong`,{children:`Jhea`}),(0,x.jsx)(`button`,{className:`resume-btn`,onClick:()=>t(!0),children:`Resume`})]}),(0,x.jsxs)(`div`,{children:[(0,x.jsx)(`a`,{href:`#about`,children:`About`}),(0,x.jsx)(`a`,{href:`#skills`,children:`Skills`}),(0,x.jsx)(`a`,{href:`#projects`,children:`Projects`}),(0,x.jsx)(`a`,{href:`#contact`,children:`Contact`})]})]}),(0,x.jsxs)(`header`,{className:`hero`,children:[(0,x.jsxs)(`div`,{children:[(0,x.jsx)(`h1`,{children:`UI/UX Designer`}),(0,x.jsx)(`p`,{children:`I design clean, user-friendly websites and mobile app interfaces using Figma, turning ideas into intuitive digital experiences.`}),(0,x.jsx)(`a`,{href:`#projects`,children:`See projects`})]}),(0,x.jsx)(`img`,{src:d,alt:`Jhea`})]}),(0,x.jsxs)(`section`,{id:`about`,children:[(0,x.jsx)(`h2`,{children:`About me`}),(0,x.jsx)(`p`,{children:`Hi, I’m Jhea, a UI/UX designer based in Davao City, Philippines. I work with Figma and Canva to create website and mobile app designs, with a focus on wireframing, clear layouts, and user-friendly screens.`})]}),(0,x.jsxs)(`section`,{id:`skills`,children:[(0,x.jsx)(`h2`,{children:`Skills`}),(0,x.jsxs)(`div`,{className:`two`,children:[(0,x.jsxs)(`div`,{children:[(0,x.jsx)(`h3`,{children:`Design tools`}),(0,x.jsxs)(`ul`,{children:[(0,x.jsx)(`li`,{children:`Figma`}),(0,x.jsx)(`li`,{children:`Canva`})]})]}),(0,x.jsxs)(`div`,{children:[(0,x.jsx)(`h3`,{children:`Design focus`}),(0,x.jsxs)(`ul`,{children:[(0,x.jsx)(`li`,{children:`UI/UX design principles`}),(0,x.jsx)(`li`,{children:`User interface layout and design`}),(0,x.jsx)(`li`,{children:`Wireframing and prototyping`}),(0,x.jsx)(`li`,{children:`Creating user-friendly digital experiences`})]})]})]})]}),(0,x.jsxs)(`section`,{id:`projects`,children:[(0,x.jsx)(`h2`,{children:`Projects`}),ne.map(e=>(0,x.jsxs)(`div`,{className:`project`,children:[(0,x.jsx)(`h3`,{children:e.title}),(0,x.jsx)(`p`,{children:e.text}),(0,x.jsx)(`div`,{className:`images`,children:e.images.map(t=>(0,x.jsx)(`img`,{src:t,alt:e.title},t))})]},e.title))]}),(0,x.jsxs)(`footer`,{id:`contact`,children:[(0,x.jsx)(`h2`,{children:`Contact`}),(0,x.jsx)(`p`,{children:`jheaabrahan@gmail.com · 0926 370 1720`}),(0,x.jsx)(`p`,{children:`Durian Street, San Lorenzo, Buhangin, Davao City`}),(0,x.jsx)(`p`,{children:`© 2026 Jhea A. Abrahan`})]})]}),e&&(0,x.jsx)(`div`,{className:`modal-backdrop`,onClick:()=>t(!1),children:(0,x.jsxs)(`div`,{className:`modal`,onClick:e=>e.stopPropagation(),children:[(0,x.jsxs)(`div`,{className:`modal-head`,children:[(0,x.jsx)(`h3`,{children:`Resume`}),(0,x.jsxs)(`div`,{className:`modal-actions`,children:[(0,x.jsx)(`a`,{href:S,target:`_blank`,rel:`noreferrer`,children:`Open`}),(0,x.jsx)(`a`,{href:S,download:!0,children:`Download`}),(0,x.jsx)(`button`,{className:`modal-close`,onClick:()=>t(!1),"aria-label":`Close`,children:`×`})]})]}),(0,x.jsx)(`div`,{className:`modal-body`,children:re.map((e,t)=>(0,x.jsx)(`img`,{src:e,alt:`Resume page ${t+1}`},e))})]})})]})}(0,u.createRoot)(document.getElementById(`root`)).render((0,x.jsx)(l.StrictMode,{children:(0,x.jsx)(C,{})}));
+`,ne=[{title:`Food Delivery Website`,text:`A web interface for a food delivery platform inspired by foodpanda, with cuisine browsing, restaurant results, and a sort-by filter panel.`,images:[f,p,m]},{title:`Wellness Website Wireframes`,text:`Low-fidelity wireframes for a mental wellness website featuring mood tracking, inspirational content, and access to support resources.`,images:[h,g,_]},{title:`PawHaven Pet Shop`,text:`A landing page and services page design for a pet shop, covering food, toys, grooming, pet care, and health check-ups.`,images:[v,y]},{title:`SecureLife Insurance App`,text:`A mobile app design for an insurance company, with life, health, car, and house coverage, quick actions, and a premium calculator.`,images:[b]}],S=`/portfolio/Jhea-Abrahan-Resume.pdf`,re=[`/portfolio/resume-page-1.png`];function C(){let[e,t]=(0,l.useState)(!1),[n,r]=(0,l.useState)(null),i=e||n!==null;return(0,l.useEffect)(()=>{if(!i)return;let e=e=>{e.key===`Escape`&&(t(!1),r(null))};return document.addEventListener(`keydown`,e),document.body.style.overflow=`hidden`,()=>{document.removeEventListener(`keydown`,e),document.body.style.overflow=``}},[i]),(0,x.jsxs)(x.Fragment,{children:[(0,x.jsx)(`style`,{children:te}),(0,x.jsxs)(`div`,{className:`wrap`,children:[(0,x.jsxs)(`nav`,{children:[(0,x.jsxs)(`div`,{className:`brand`,children:[(0,x.jsx)(`strong`,{children:`Jhea`}),(0,x.jsx)(`button`,{className:`resume-btn`,onClick:()=>t(!0),children:`Resume`})]}),(0,x.jsxs)(`div`,{children:[(0,x.jsx)(`a`,{href:`#about`,children:`About`}),(0,x.jsx)(`a`,{href:`#skills`,children:`Skills`}),(0,x.jsx)(`a`,{href:`#projects`,children:`Projects`}),(0,x.jsx)(`a`,{href:`#contact`,children:`Contact`})]})]}),(0,x.jsxs)(`header`,{className:`hero`,children:[(0,x.jsxs)(`div`,{children:[(0,x.jsx)(`div`,{className:`eyebrow`,children:`Designing with purpose`}),(0,x.jsxs)(`h1`,{children:[(0,x.jsx)(`span`,{className:`grad`,children:`UI/UX`}),` Designer`]}),(0,x.jsxs)(`div`,{className:`hero-lines`,children:[(0,x.jsx)(`p`,{children:`I design websites and mobile app interfaces that are clean, accessible, and user-first.`}),(0,x.jsx)(`p`,{children:`With Figma as my main tool, I focus on wireframing, design systems, and flows that reduce friction.`}),(0,x.jsx)(`p`,{children:`Every screen I design aims to make your product simpler, clearer, and more enjoyable.`})]}),(0,x.jsxs)(`div`,{className:`btn-row`,children:[(0,x.jsx)(`a`,{className:`btn btn-primary`,href:`#projects`,children:`See projects`}),(0,x.jsx)(`a`,{className:`btn btn-ghost`,href:`#contact`,children:`Get in touch`})]})]}),(0,x.jsx)(`div`,{className:`photo-frame`,children:(0,x.jsx)(`img`,{src:d,alt:`Jhea`})})]}),(0,x.jsxs)(`section`,{id:`about`,children:[(0,x.jsx)(`h2`,{children:`About me`}),(0,x.jsxs)(`div`,{className:`card`,children:[(0,x.jsx)(`p`,{children:`Hi, I’m Jhea, a UI/UX designer based in Davao City, Philippines. I love turning complex problems into simple, beautiful designs.`}),(0,x.jsx)(`p`,{children:`I work with Figma and Canva to create website and mobile app designs, with a focus on wireframing, clear layouts, and user-friendly screens. My goal is to make digital products that feel effortless to use.`})]})]}),(0,x.jsxs)(`section`,{id:`skills`,children:[(0,x.jsx)(`h2`,{children:`Skills`}),(0,x.jsxs)(`div`,{className:`two`,children:[(0,x.jsxs)(`div`,{children:[(0,x.jsx)(`h3`,{children:`Design tools`}),(0,x.jsxs)(`ul`,{children:[(0,x.jsx)(`li`,{children:`Figma`}),(0,x.jsx)(`li`,{children:`Canva`})]})]}),(0,x.jsxs)(`div`,{children:[(0,x.jsx)(`h3`,{children:`Design focus`}),(0,x.jsxs)(`ul`,{children:[(0,x.jsx)(`li`,{children:`UI/UX design principles`}),(0,x.jsx)(`li`,{children:`User interface layout and design`}),(0,x.jsx)(`li`,{children:`Wireframing and prototyping`}),(0,x.jsx)(`li`,{children:`Creating user-friendly digital experiences`})]})]})]})]}),(0,x.jsxs)(`section`,{id:`projects`,children:[(0,x.jsx)(`h2`,{className:`center-title`,children:`Projects`}),(0,x.jsx)(`div`,{className:`projects-grid`,children:ne.map(e=>(0,x.jsxs)(`button`,{className:`folder`,onClick:()=>r(e),children:[(0,x.jsx)(`span`,{className:`folder-tab`}),(0,x.jsxs)(`span`,{className:`folder-card`,children:[(0,x.jsxs)(`span`,{className:`folder-cover`,children:[(0,x.jsx)(`img`,{src:e.images[0],alt:e.title}),(0,x.jsxs)(`span`,{className:`folder-badge`,children:[e.images.length,` `,e.images.length===1?`image`:`images`]})]}),(0,x.jsxs)(`span`,{className:`folder-info`,children:[(0,x.jsx)(`h3`,{children:e.title}),(0,x.jsx)(`p`,{children:e.text}),(0,x.jsx)(`span`,{className:`folder-open`,children:`Open folder`})]})]})]},e.title))})]}),(0,x.jsxs)(`footer`,{id:`contact`,children:[(0,x.jsx)(`h2`,{className:`center-title`,children:`Contact`}),(0,x.jsx)(`p`,{children:`jheaabrahan@gmail.com · 0926 370 1720`}),(0,x.jsx)(`p`,{children:`Durian Street, San Lorenzo, Buhangin, Davao City`}),(0,x.jsx)(`p`,{children:`© 2026 Jhea A. Abrahan`})]})]}),n&&(0,x.jsx)(`div`,{className:`modal-backdrop`,onClick:()=>r(null),children:(0,x.jsxs)(`div`,{className:`modal`,onClick:e=>e.stopPropagation(),children:[(0,x.jsxs)(`div`,{className:`modal-head`,children:[(0,x.jsx)(`h3`,{children:n.title}),(0,x.jsx)(`button`,{className:`modal-close`,onClick:()=>r(null),"aria-label":`Close`,children:`×`})]}),(0,x.jsxs)(`div`,{className:`modal-body`,children:[(0,x.jsx)(`p`,{className:`modal-desc`,children:n.text}),n.images.map((e,t)=>(0,x.jsx)(`img`,{src:e,alt:`${n.title} ${t+1}`},e))]})]})}),e&&(0,x.jsx)(`div`,{className:`modal-backdrop`,onClick:()=>t(!1),children:(0,x.jsxs)(`div`,{className:`modal`,onClick:e=>e.stopPropagation(),children:[(0,x.jsxs)(`div`,{className:`modal-head`,children:[(0,x.jsx)(`h3`,{children:`Resume`}),(0,x.jsxs)(`div`,{className:`modal-actions`,children:[(0,x.jsx)(`a`,{href:S,target:`_blank`,rel:`noreferrer`,children:`Open`}),(0,x.jsx)(`a`,{href:S,download:!0,children:`Download`}),(0,x.jsx)(`button`,{className:`modal-close`,onClick:()=>t(!1),"aria-label":`Close`,children:`×`})]})]}),(0,x.jsx)(`div`,{className:`modal-body`,children:re.map((e,t)=>(0,x.jsx)(`img`,{src:e,alt:`Resume page ${t+1}`},e))})]})})]})}(0,u.createRoot)(document.getElementById(`root`)).render((0,x.jsx)(l.StrictMode,{children:(0,x.jsx)(C,{})}));
